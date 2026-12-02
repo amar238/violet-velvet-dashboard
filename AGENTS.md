@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## MindStory decisions
+- Public site pages share `src/components/site/SiteLayout.tsx` (header, footer, mobile bottom CTA); the admin at /admin has its own sidebar layout — keeps the dashboard visually separate.
+- Clinic content lives in `src/lib/clinic.ts` — static config per handoff (no Settings/Blog/Testimonial tables).
+- Booking/reminder/prescription rules live in `src/lib/admin-rules.ts` with tests in `src/test/admin-rules.test.ts` — single source for business logic.
+- Admin data is currently in-memory sample data (`src/components/admin/store.tsx`, route `ssr: false`) until a database and Google sign-in are connected.
